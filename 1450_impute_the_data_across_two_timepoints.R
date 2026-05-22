@@ -44,13 +44,13 @@ all_times<-1:3#c("baseline", "repeat")
 
 school_time_info<-Set_File_Dirs_And_Measures(school_id, 1)
 
-full_school_file<-paste0(school_time_info$dataframe_loc,"/1210_numeric_school_",school_id,"_full_raw.csv")
+full_school_file<- read.csv("UKDA_anonymised_all_sch_all_times_survey_data.csv")
 
-full.df<-read.csv(full_school_file)
+full.df<-read.csv("UKDA_anonymised_all_sch_all_times_survey_data.csv")
 
 ##separate out the networks responses, to be added back in after imputation
 
-networks.df<-full.df %>% select(c(socits_ID, grep("_hidden_ID", names(full.df), value = T)))
+#networks.df<-full.df %>% select(c(socits_ID, grep("_hidden_ID", names(full.df), value = T)))
 
 
 ###################################
@@ -226,8 +226,7 @@ dev.off()
 
 save(
   imputed_data,
-  file = paste0(school_time_info$dataframe_loc,
-                "/SOCITS_school_",school_id,"_imputed_data_",
+  file = paste0("SOCITS_school_",school_id,"_imputed_data_",
                 Sys.Date(),"_",
                 iters,"_iters_",
                 imps,"_imputations.rdata"

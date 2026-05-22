@@ -6,6 +6,18 @@
 .RData
 .RDataTmp
 
+# Any data files downloaded from UK Data Archive
+# Common file formats are also ignored.
+
+.txt
+.doc
+.xlsx
+.csv
+.RData 
+.rda
+.rds
+
+
 # User-specific files
 .Ruserdata
 
